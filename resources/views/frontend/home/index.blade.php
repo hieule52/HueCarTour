@@ -9,67 +9,96 @@
 <x-app-layout :meta="$meta">
 
 {{-- ════════════════════════════════════════════════════════
-     1. HERO SECTION — Full-screen Video Background
+     1. HERO SECTION — Fullscreen Liquid Glass
 ════════════════════════════════════════════════════════ --}}
-<section class="relative min-h-[calc(100vh-72px)] sm:min-h-[100svh] flex items-center justify-center overflow-hidden"
-         style="background: linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.65)), url('{{ asset('assets/images/background.png') }}') no-repeat center center / cover;">
+<section class="hero-fullscreen relative min-h-screen w-full overflow-hidden flex flex-col">
 
-    {{-- Hero Content --}}
-    <div class="section-container relative z-10 text-center flex flex-col items-center px-4 pt-12 pb-36 md:pt-16 md:pb-24">
+    {{-- Background Image --}}
+    <img src="{{ asset('assets/images/background.png') }}"
+         alt="HueCarTour background"
+         class="hero-bg-cover"
+         fetchpriority="high"
+         loading="eager">
 
-        {{-- Badge --}}
-        <div class="hero-badge mb-5 opacity-0 inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider"
-             style="background: rgba(255, 255, 255, 0.15); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.25); backdrop-filter: blur(8px);">
-            <span>•</span>
-            <span>Thuê xe riêng có lái tại Huế</span>
+    {{-- Overlay — light, not too dark --}}
+    <div class="hero-overlay-light"></div>
+
+    {{-- Hero Content — top-aligned, below navbar --}}
+    <div class="relative z-10 flex-1 flex flex-col justify-start">
+        <div class="section-container w-full pt-24 sm:pt-28 md:pt-32 pb-40 sm:pb-44 md:pb-36">
+            <div class="max-w-4xl mx-auto text-center">
+
+                {{-- Badge --}}
+                <div class="hero-animate-1 inline-block mb-5">
+                    <span class="hero-badge-glass">
+                        <span class="w-1.5 h-1.5 rounded-full bg-white/80 animate-pulse"></span>
+                        THUÊ XE RIÊNG CÓ LÁI TẠI HUẾ
+                    </span>
+                </div>
+
+                {{-- H1 --}}
+                <h1 class="hero-animate-2 font-extrabold text-white leading-[1.08] tracking-[-0.04em] mb-5"
+                    style="font-size: clamp(28px, 7.5vw, 68px); text-shadow: 0 2px 24px rgba(0,0,0,0.32);">
+                    Dịch Vụ Xe Riêng<br>
+                    <span style="color: #FDBA12;">Huế • Đà Nẵng • Hội An</span>
+                </h1>
+
+                {{-- Subtitle --}}
+                <p class="hero-animate-3 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-8"
+                   style="color: rgba(255,255,255,0.88); text-shadow: 0 1px 8px rgba(0,0,0,0.28);">
+                    Xe VF5, Limo Green, Ford Transit cùng tài xế vui vẻ, nhiệt tình. Đưa đón sân bay, tour Huế - Đà Nẵng - Hội An - Quảng Trị, giá rõ ràng, phục vụ 24/24.
+                </p>
+
+                {{-- CTA Buttons --}}
+                <div class="hero-animate-4 flex flex-wrap justify-center items-center gap-3 mb-6">
+                    {{-- Xem tất cả --}}
+                    <a href="{{ route($locale === 'vi' ? 'tours.index' : "$locale.tours.index") }}"
+                       class="btn-gold !px-7 !py-3.5 !rounded-2xl !text-sm !font-bold hover:scale-105 active:scale-95 transition-transform"
+                       style="min-height:52px;">
+                        🧭 Xem tất cả
+                    </a>
+
+                    {{-- Gọi ngay --}}
+                    <a href="tel:+84566075075"
+                       class="btn-hero-glass !px-5 !py-3.5 !rounded-2xl !text-sm hover:scale-105 active:scale-95 transition-transform"
+                       style="min-height:52px;">
+                        <img class="w-5 h-5 object-contain flex-shrink-0" src="{{ asset('assets/icons/icon_call.png') }}" alt="Call">
+                        <span>Gọi 0566 075 075</span>
+                    </a>
+
+                    {{-- Nhắn Zalo --}}
+                    <a href="https://zalo.me/{{ $zalo }}" target="_blank" rel="noopener"
+                       class="btn-hero-glass !px-5 !py-3.5 !rounded-2xl !text-sm hover:scale-105 active:scale-95 transition-transform"
+                       style="min-height:52px;">
+                        <img class="w-5 h-5 object-contain flex-shrink-0 rounded bg-white p-0.5" src="{{ asset('assets/icons/iconzalo.png') }}" alt="Zalo">
+                        <span>Nhắn Zalo</span>
+                    </a>
+                </div>
+
+                {{-- Trust line --}}
+                <p class="hero-animate-5 text-xs sm:text-sm font-semibold tracking-wide" style="color: rgba(255,255,255,0.65);">
+                    ⭐ Được 2.000+ khách du lịch tin tưởng · Phục vụ 24/7
+                </p>
+            </div>
         </div>
-
-        {{-- H1 --}}
-        <h1 class="hero-title opacity-0 text-[clamp(32px,9vw,44px)] md:text-6xl lg:text-7xl font-extrabold leading-[1.08] md:leading-tight max-w-4xl"
-            style="color:#FFFFFF; text-shadow:0 2px 20px rgba(0,0,0,0.4); font-family:'Be Vietnam Pro','Inter','Noto Sans',sans-serif;">
-            {!! nl2br(e(__('messages.home.hero_title'))) !!}
-        </h1>
-
-        {{-- Subtitle --}}
-        <p class="hero-subtitle opacity-0 mt-5 text-sm md:text-base lg:text-lg max-w-2xl w-full leading-[1.6]"
-           style="color:rgba(255,255,255,0.85); text-shadow:0 1px 8px rgba(0,0,0,0.35);">
-            {{ __('messages.home.hero_subtitle') }}
-        </p>
-
-        {{-- CTA Buttons --}}
-        <div class="hero-cta opacity-0 flex flex-wrap justify-center items-center gap-4 mt-8">
-            {{-- Xem Tour --}}
-            <a href="{{ route($locale === 'vi' ? 'tours.index' : "$locale.tours.index") }}"
-               class="btn-gold !px-8 !py-4 rounded-2xl font-bold transition-all hover:scale-105 active:scale-95 min-h-[52px]">
-                🧭 {{ __('messages.buttons.view_all') }}
-            </a>
-
-            {{-- Hotline Call --}}
-            <a href="tel:+84364483597"
-               class="btn-outline !border-white/40 hover:!border-white !px-8 !py-4 rounded-2xl font-bold text-white transition-all hover:scale-105 active:scale-95 min-h-[52px] flex items-center gap-2">
-                <img class="w-6 h-6 object-contain flex-shrink-0" src="{{ asset('assets/icons/icon_call.png') }}" alt="Call"> 0364 483 597
-            </a>
-        </div>
-
-        {{-- Social Proof / Trust Line --}}
-        <p class="hero-trust opacity-0 text-white/70 text-xs sm:text-sm font-semibold tracking-wide mt-5">
-            Được 2.000+ khách du lịch tin tưởng
-        </p>
     </div>
 
     {{-- Quick Quote Bar — overlapping bottom of hero --}}
-    <div class="absolute bottom-0 left-0 right-0 z-20 px-4 pb-4 md:pb-6">
+    <div class="relative z-20 px-4 sm:px-6 pb-5 sm:pb-6 md:pb-8" style="margin-top: auto;">
         <div class="max-w-5xl mx-auto">
             <x-quick-quote />
         </div>
     </div>
 
     {{-- Scroll indicator --}}
-    <div class="hero-scroll scroll-indicator opacity-0 hidden sm:flex" aria-hidden="true">
+    <div class="scroll-indicator hidden sm:flex" aria-hidden="true">
         <span class="font-semibold uppercase tracking-wider" style="font-size:10px;">Khám Phá</span>
         <div class="scroll-mouse"><div class="scroll-dot"></div></div>
     </div>
+
 </section>
+
+
 
 
 {{-- ════════════════════════════════════════════════════════

@@ -11,8 +11,8 @@
     <div class="section-container">
         <div class="text-center max-w-2xl mx-auto">
             <span class="section-badge">🚗 Đội xe</span>
-            <h1 class="section-title mt-4">{{ __('messages.vehicle.title') }}</h1>
-            <p class="section-subtitle mx-auto">{{ __('messages.vehicle.subtitle') }}</p>
+            <h1 class="section-title mt-4">Đội Xe Huecartour</h1>
+            <p class="section-subtitle mx-auto">Đội xe thực tế gồm VinFast Limo Green, VinFast VF5 và Ford Transit. Phù hợp đi sân bay, tour gia đình, công tác, cưới hỏi và đoàn khách.</p>
         </div>
 
         {{-- Category Filter Tabs --}}
@@ -23,10 +23,20 @@
                 Tất cả
             </button>
             @foreach($categories as $cat)
+            @php
+                $filterName = $cat->getTranslatedName();
+                if ($cat->slug === 'xe-7-cho-limousine') {
+                    $filterName = 'VinFast Limo Green';
+                } elseif ($cat->slug === 'xe-4-cho') {
+                    $filterName = 'VinFast VF5';
+                } elseif ($cat->slug === 'xe-16-cho') {
+                    $filterName = 'Ford Transit';
+                }
+            @endphp
             <button @click="active = '{{ $cat->slug }}'; filterVehicles('{{ $cat->slug }}')"
                     :class="active === '{{ $cat->slug }}' ? 'bg-[#0B5ED7] text-white border-[#0B5ED7]' : 'bg-white text-gray-500 border-gray-200'"
                     class="px-5 py-2.5 rounded-2xl text-sm font-bold border-2 transition-all">
-                {{ $cat->icon }} {{ $cat->getTranslatedName() }} ({{ $cat->seat_count }} chỗ)
+                {{ $cat->icon }} {{ $filterName }}
             </button>
             @endforeach
         </div>

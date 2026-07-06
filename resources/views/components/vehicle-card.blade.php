@@ -4,6 +4,7 @@
     $zalo      = env('COMPANY_ZALO', '84364483597');
     $messenger = env('COMPANY_MESSENGER', 'https://m.me/HueCarTour');
     $phone     = \App\Models\Setting::get('phone', env('COMPANY_PHONE', '+84 364 483 597'));
+    $whatsapp  = env('COMPANY_WHATSAPP', '84364483597');
     $phoneRaw  = str_replace(['+', ' '], '', $phone);
     $detailUrl = route($locale === 'vi' ? 'vehicles.show' : "$locale.vehicles.show", $vehicle->slug);
 @endphp
@@ -77,27 +78,35 @@
             @endforeach
         </div>
 
-        {{-- Action Buttons (3 cols: Call, Zalo, Messenger) --}}
-        <div class="grid grid-cols-3 gap-1.5 mt-auto">
-            <a href="tel:+{{ $phoneRaw }}"
-               class="flex flex-col items-center justify-center gap-1 py-2.5 rounded-xl font-bold text-white text-[11px] transition active:scale-95 shadow-sm"
+        {{-- Action Buttons (4 cols: Call, Zalo, Messenger, WhatsApp) --}}
+        <div class="grid grid-cols-4 gap-1 mt-auto text-[10px]">
+            <a href="tel:{{ str_replace(['+', ' '], '', $phone) }}"
+               class="flex flex-col items-center justify-center gap-1 py-2 rounded-xl font-bold text-white transition active:scale-95 shadow-sm"
                style="background:#22C55E;">
-                <img class="w-5 h-5 object-contain flex-shrink-0" src="{{ asset('assets/icons/icon_call.png') }}" alt="Call">
+                <img class="w-4.5 h-4.5 object-contain flex-shrink-0" src="{{ asset('assets/icons/icon_call.png') }}" alt="Call">
                 <span>Gọi</span>
             </a>
-            <a href="https://zalo.me/{{ $zalo }}" target="_blank" rel="noopener"
-               class="flex flex-col items-center justify-center gap-1 py-2.5 rounded-xl font-bold text-white text-[11px] transition active:scale-95 shadow-sm"
+            <a href="https://zalo.me/{{ str_replace(['+', ' '], '', $zalo) }}" target="_blank" rel="noopener"
+               class="flex flex-col items-center justify-center gap-1 py-2 rounded-xl font-bold text-white transition active:scale-95 shadow-sm"
                style="background:#0068FF;">
-                <img class="w-5 h-5 object-contain flex-shrink-0 rounded bg-white p-0.5" src="{{ asset('assets/icons/iconzalo.png') }}" alt="Zalo">
+                <img class="w-4.5 h-4.5 object-contain flex-shrink-0 rounded bg-white p-0.5" src="{{ asset('assets/icons/iconzalo.png') }}" alt="Zalo">
                 <span>Zalo</span>
             </a>
             <a href="{{ $messenger }}" target="_blank" rel="noopener"
-               class="flex flex-col items-center justify-center gap-1 py-2.5 rounded-xl font-bold text-white text-[11px] transition active:scale-95 shadow-sm"
+               class="flex flex-col items-center justify-center gap-1 py-2 rounded-xl font-bold text-white transition active:scale-95 shadow-sm"
                style="background:linear-gradient(135deg,#0084FF,#A44CC4);">
-                <img class="w-5 h-5 object-contain flex-shrink-0 rounded bg-white p-0.5" src="{{ asset('assets/icons/icon_messenger.png') }}" alt="Messenger">
-                <span>Mess.</span>
+                <img class="w-4.5 h-4.5 object-contain flex-shrink-0 rounded bg-white p-0.5" src="{{ asset('assets/icons/icon_messenger.png') }}" alt="Messenger">
+                <span>Mess</span>
+            </a>
+            <a href="https://wa.me/{{ str_replace(['+', ' '], '', $whatsapp) }}" target="_blank" rel="noopener"
+               class="flex flex-col items-center justify-center gap-1 py-2 rounded-xl font-bold text-white transition active:scale-95 shadow-sm"
+               style="background:#16A34A;">
+                <img class="w-4.5 h-4.5 object-contain flex-shrink-0" src="{{ asset('assets/icons/icon_whatapps.png') }}" alt="WhatsApp">
+                <span>WhatsApp</span>
             </a>
         </div>
+    </div>
+</div>
     </div>
 </div>
 

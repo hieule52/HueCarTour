@@ -20,7 +20,16 @@ class VehicleController extends Controller
     {
         $meta = $this->seoService->getMetaForPage('vehicles');
         $categories = VehicleCategory::active()->with(['vehicles' => fn($q) => $q->active()->with('images')])->get();
+        
         $vehicles = $this->vehicleService->getAllActive();
+        
+        // Ensure explicit order: 1. VinFast Limo Green, 2. VinFast VF5, 3. Ford Transit
+        $priority = [
+            'vinfast-limo-green-hue' => 1,
+            'vinfast-vf5-hue' => 2,
+            'ford-transit-hue' => 3
+        ];
+        $vehicles = $vehicles->sortBy(fn($v) => $priority[$v->slug] ?? 99);
 
         return view('frontend.vehicles.index', compact('meta', 'categories', 'vehicles'));
     }

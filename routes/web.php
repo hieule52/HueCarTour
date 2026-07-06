@@ -78,15 +78,15 @@ Route::middleware(['set.locale'])->group(function () {
     Route::get('/tour/{tour:slug}', [TourController::class, 'show'])->name('tours.show');
     Route::get('/tuyen-xe/{route:slug}', [RoutePageController::class, 'show'])->name('routes.show');
     Route::get('/spa', [SpaController::class, 'index'])->name('spa.index');
-    Route::get('/thu-vien', [GalleryController::class, 'index'])->name('gallery.index');
-    Route::get('/tin-tuc', [BlogController::class, 'index'])->name('blog.index');
-    Route::get('/tin-tuc/{post:slug}', [BlogController::class, 'show'])->name('blog.show');
+    // Route::get('/thu-vien', [GalleryController::class, 'index'])->name('gallery.index');
+    // Route::get('/tin-tuc', [BlogController::class, 'index'])->name('blog.index');
+    // Route::get('/tin-tuc/{post:slug}', [BlogController::class, 'show'])->name('blog.show');
     Route::get('/lien-he', [ContactController::class, 'index'])->name('contact.index');
     Route::post('/lien-he', [ContactController::class, 'store'])->name('contact.store');
 
     // Sitemap
-    Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'index'])->name('sitemap');
-    Route::get('/robots.txt', [\App\Http\Controllers\RobotsController::class, 'index'])->name('robots');
+    // Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'index'])->name('sitemap');
+    // Route::get('/robots.txt', [\App\Http\Controllers\RobotsController::class, 'index'])->name('robots');
 });
 
 // ======================================
@@ -103,9 +103,9 @@ foreach ($locales as $locale) {
         Route::get('/tour/{tour:slug}', [TourController::class, 'show'])->name('tours.show');
         Route::get('/tuyen-xe/{route:slug}', [RoutePageController::class, 'show'])->name('routes.show');
         Route::get('/spa', [SpaController::class, 'index'])->name('spa.index');
-        Route::get('/thu-vien', [GalleryController::class, 'index'])->name('gallery.index');
-        Route::get('/tin-tuc', [BlogController::class, 'index'])->name('blog.index');
-        Route::get('/tin-tuc/{post:slug}', [BlogController::class, 'show'])->name('blog.show');
+        // Route::get('/thu-vien', [GalleryController::class, 'index'])->name('gallery.index');
+        // Route::get('/tin-tuc', [BlogController::class, 'index'])->name('blog.index');
+        // Route::get('/tin-tuc/{post:slug}', [BlogController::class, 'show'])->name('blog.show');
         Route::get('/lien-he', [ContactController::class, 'index'])->name('contact.index');
         Route::post('/lien-he', [ContactController::class, 'store'])->name('contact.store');
     });

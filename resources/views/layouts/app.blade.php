@@ -4,13 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-    {{-- Google Fonts: Be Vietnam Pro + Inter + Noto Sans (Multi-language support with perfect Vietnamese rendering) --}}
+    {{-- Google Fonts: Multi-language support (Vietnamese, Korean, Japanese, Chinese) --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Noto+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-    {{-- Preload hero poster for fast LCP --}}
-    <link rel="preload" as="image" href="{{ asset('assets/images/hero-poster.webp') }}" fetchpriority="high" onerror="this.remove()">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     {{-- SEO Meta Tags --}}
     @isset($meta)
@@ -30,11 +27,14 @@
 
     <style>
         [x-cloak] { display: none !important; }
-        /* Ensure font applies on initial load before CSS is parsed */
         html, body {
-            font-family: 'Be Vietnam Pro', 'Inter', 'Noto Sans', sans-serif;
+            font-family: 'Be Vietnam Pro', 'Inter', 'Noto Sans', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans TC', sans-serif;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
+        }
+        h1, h2, h3, .hero-title {
+            font-family: 'Be Vietnam Pro', 'Inter', 'Noto Sans', sans-serif;
+            letter-spacing: -0.04em;
         }
     </style>
 </head>
@@ -44,7 +44,10 @@
     <x-navbar />
 
     {{-- Main Content --}}
-    <main class="min-h-screen pb-24 md:pb-0">
+    {{-- Hero pages (.hero-fullscreen) handle their own top padding via pt-24/28/32 --}}
+    {{-- Other pages need the 68px spacer below the fixed navbar --}}
+    <main class="min-h-screen pb-24 md:pb-0" id="main-content">
+        <div class="non-hero-spacer" style="height:68px;" aria-hidden="true"></div>
         {{ $slot }}
     </main>
 

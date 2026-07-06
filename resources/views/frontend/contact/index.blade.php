@@ -17,7 +17,7 @@
 
         <div class="section-container relative z-10 text-center flex flex-col items-center">
             <span class="section-badge mb-3">{{ __('messages.nav.contact') }}</span>
-            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0F172A]" style="font-family:'Fustat','Schibsted Grotesk',sans-serif;">
+            <h1 class="section-title">
                 {{ __('messages.contact_page.title') }}
             </h1>
             <p class="text-sm sm:text-base text-gray-600 mt-3 max-w-xl leading-relaxed">
@@ -27,7 +27,7 @@
     </section>
 
     <!-- Main Grid -->
-    <section class="py-16 bg-white">
+    <section class="py-16 pb-28 md:pb-16 bg-white">
         <div class="section-container">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
                 
@@ -40,17 +40,17 @@
                         
                         <div class="flex flex-col gap-3">
                             <!-- Phone -->
-                            <a href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}"
+                            <a href="tel:+84364483597"
                                class="flex items-center gap-4 p-4 rounded-2xl border bg-white hover:shadow-md transition-all group" style="border-color:#E5E7EB;">
                                 <img class="w-8 h-8 object-contain flex-shrink-0" src="{{ asset('assets/icons/icon_call.png') }}?v=3" alt="Call">
                                 <div>
                                     <span class="block text-[11px] text-gray-400 font-semibold uppercase tracking-wide">Hotline 24/7</span>
-                                    <span class="font-bold text-[#0B5ED7] text-base group-hover:underline">{{ $phone }}</span>
+                                    <span class="font-bold text-[#0B5ED7] text-base group-hover:underline">+84 364 483 597</span>
                                 </div>
                             </a>
 
                             <!-- Zalo -->
-                            <a href="https://zalo.me/{{ preg_replace('/[^0-9]/', '', $zalo) }}" target="_blank" rel="noopener"
+                            <a href="https://zalo.me/84364483597" target="_blank" rel="noopener"
                                class="flex items-center gap-4 p-4 rounded-2xl border bg-white hover:shadow-md transition-all group" style="border-color:#E5E7EB;">
                                 <img class="w-8 h-8 object-contain flex-shrink-0" src="{{ asset('assets/icons/iconzalo.png') }}?v=3" alt="Zalo">
                                 <div>
@@ -72,13 +72,14 @@
                             </a>
 
                             <!-- Address -->
-                            <div class="flex items-center gap-4 p-4 rounded-2xl border bg-white" style="border-color:#E5E7EB;">
+                            <a href="https://www.google.com/maps/search/?api=1&query=147+Phùng+Quán+Thanh+Thủy+Huế" target="_blank" rel="noopener"
+                               class="flex items-center gap-4 p-4 rounded-2xl border bg-white hover:shadow-md transition-all group" style="border-color:#E5E7EB;">
                                 <img class="w-8 h-8 object-contain flex-shrink-0" src="{{ asset('assets/icons/icon_map.png') }}?v=3" alt="Map">
                                 <div>
                                     <span class="block text-[11px] text-gray-400 font-semibold uppercase tracking-wide">Địa chỉ</span>
-                                    <span class="font-semibold text-gray-800 text-sm leading-relaxed">{{ $address }}</span>
+                                    <span class="font-semibold text-gray-800 text-sm leading-relaxed group-hover:text-[#0B5ED7]">{{ $address }}</span>
                                 </div>
-                            </div>
+                            </a>
                         </div>
                     </div>
 
@@ -86,13 +87,13 @@
                     <div class="p-5 rounded-2xl border bg-[#F8FAFC] flex flex-col gap-4" style="border-color:#E5E7EB;">
                         <h4 class="font-bold text-gray-700 text-sm">Nền tảng chat khác</h4>
                         <div class="flex gap-3">
-                            <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $phone) }}" target="_blank" rel="noopener"
+                            <a href="https://wa.me/84364483597" target="_blank" rel="noopener"
                                class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-white text-xs transition-all hover:scale-105 active:scale-95"
                                style="background:#25D366;">
                                 <img class="w-5 h-5 object-contain" src="{{ asset('assets/icons/icon_whatapps.png') }}?v=3" alt="WhatsApp">
                                 <span>WhatsApp</span>
                             </a>
-                            <a href="https://zalo.me/{{ preg_replace('/[^0-9]/', '', $zalo) }}" target="_blank" rel="noopener"
+                            <a href="https://zalo.me/84364483597" target="_blank" rel="noopener"
                                class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-white text-xs transition-all hover:scale-105 active:scale-95"
                                style="background:#0068FF;">
                                 <img class="w-5 h-5 object-contain" src="{{ asset('assets/icons/iconzalo.png') }}?v=3" alt="Zalo">

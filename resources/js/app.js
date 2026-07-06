@@ -5,7 +5,6 @@
 // Alpine.js
 import Alpine from 'alpinejs';
 import intersect from '@alpinejs/intersect';
-import collapse from '@alpinejs/collapse';
 
 
 // GSAP
@@ -37,7 +36,6 @@ window.ScrollTrigger = ScrollTrigger;
 // Alpine.js Setup
 // ===========================
 Alpine.plugin(intersect);
-Alpine.plugin(collapse);
 
 // Currency Store
 Alpine.store('currency', {
@@ -250,14 +248,16 @@ function initVehicleSwiper() {
 // GSAP Hero Animations
 // ===========================
 function initHeroAnimations() {
-    const tl = gsap.timeline({ delay: 0.3 });
+    // New hero uses CSS animations (.hero-animate-1 through 5) — skip GSAP
+    if (document.querySelector('.hero-animate-1')) return;
 
+    // Legacy hero fallback (if any page still uses old hero-badge/hero-title classes)
+    const tl = gsap.timeline({ delay: 0.3 });
     if (document.querySelector('.hero-badge')) {
         tl.fromTo('.hero-badge', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' })
           .fromTo('.hero-title', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' }, '-=0.3')
           .fromTo('.hero-subtitle', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }, '-=0.3')
-          .fromTo('.hero-cta', { y: 20, opacity: 0, scale: 0.95 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.5)' }, '-=0.2')
-          .fromTo('.hero-scroll', { opacity: 0 }, { opacity: 1, duration: 0.5 }, '-=0.1');
+          .fromTo('.hero-cta', { y: 20, opacity: 0, scale: 0.95 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.5)' }, '-=0.2');
     }
 }
 
@@ -327,19 +327,68 @@ function initBottomNav() {
 // Navbar Scroll Behavior
 // ===========================
 function initNavbarScroll() {
-    let lastScroll = 0;
-    const nav = document.querySelector('header nav, header');
-    window.addEventListener('scroll', () => {
-        const curr = window.scrollY;
-        if (nav) {
-            if (curr > 80) {
-                nav.classList.add('nav-scrolled');
-            } else {
-                nav.classList.remove('nav-scrolled');
-            }
+    const nav = document.getElementById('main-header');
+    if (!nav) return;
+
+    const isHeroPage = document.querySelector('.hero-fullscreen') !== null;
+
+    // Helper: apply "scrolled" dark-mode colors to nav
+    function applyScrolledColors() {
+        nav.classList.add('nav-scrolled');
+        nav.querySelectorAll('.nav-glass-link').forEach(el => {
+            el.style.color = '#64748B';
+        });
+        nav.querySelectorAll('.nav-glass-link.is-active').forEach(el => {
+            el.style.color = '#0B5ED7';
+        });
+        const logoBlue = nav.querySelector('.logo-text-blue');
+        const logoGold = nav.querySelector('.logo-text-gold');
+        const logoSub  = nav.querySelector('.logo-text-sub');
+        if (logoBlue) logoBlue.style.color = '#0B5ED7';
+        if (logoGold) logoGold.style.color = '#FDBA12';
+        if (logoSub)  logoSub.style.color  = '#64748B';
+        // Nav CTA buttons
+        nav.querySelectorAll('.nav-cta-invert').forEach(btn => {
+            btn.style.background = '';
+            btn.style.color = '';
+            btn.style.borderColor = '';
+        });
+    }
+
+    // Helper: apply "glass" hero-mode colors
+    function applyGlassColors() {
+        nav.classList.remove('nav-scrolled');
+        nav.querySelectorAll('.nav-glass-link').forEach(el => {
+            el.style.color = 'rgba(255,255,255,0.92)';
+        });
+        nav.querySelectorAll('.nav-glass-link.is-active').forEach(el => {
+            el.style.color = '#FFFFFF';
+        });
+        const logoBlue = nav.querySelector('.logo-text-blue');
+        const logoGold = nav.querySelector('.logo-text-gold');
+        const logoSub  = nav.querySelector('.logo-text-sub');
+        if (logoBlue) logoBlue.style.color = '#FFFFFF';
+        if (logoGold) logoGold.style.color = 'rgba(255,220,80,1)';
+        if (logoSub)  logoSub.style.color  = 'rgba(255,255,255,0.70)';
+    }
+
+    if (!isHeroPage) {
+        // NON-HERO pages: always solid white navbar with dark text
+        applyScrolledColors();
+        return; // no scroll listener needed
+    }
+
+    // HERO pages: toggle glass ↔ scrolled
+    const updateNav = () => {
+        if (window.scrollY > 60) {
+            applyScrolledColors();
+        } else {
+            applyGlassColors();
         }
-        lastScroll = curr;
-    }, { passive: true });
+    };
+
+    updateNav();
+    window.addEventListener('scroll', updateNav, { passive: true });
 }
 
 // ===========================

@@ -145,7 +145,7 @@
     </div>
 
     {{-- Bottom bar --}}
-    <div class="border-t py-5 px-4" style="border-color:#1E293B;">
+    <div class="border-t py-5 pb-24 md:pb-5 px-4" style="border-color:#1E293B;">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs" style="color:#64748B;">
             <p>© {{ date('Y') }} HueCarTour • Tiến Quốc Auto Spa. All rights reserved.</p>
             <div class="flex items-center gap-4">

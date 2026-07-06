@@ -8,7 +8,7 @@
 
         <div class="section-container relative z-10 text-center flex flex-col items-center">
             <span class="section-badge mb-3">{{ __('messages.nav.tours') }}</span>
-            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0F172A]" style="font-family:'Fustat','Schibsted Grotesk',sans-serif;">
+            <h1 class="section-title">
                 {{ __('messages.tour.title') }}
             </h1>
             <p class="text-sm sm:text-base text-gray-600 mt-3 max-w-xl leading-relaxed">
@@ -34,6 +34,11 @@
                     {{ $tours->links() }}
                 </div>
             @endif
+
+            {{-- Price disclaimer --}}
+            <p class="text-center text-xs sm:text-sm mt-8 font-semibold" style="color:#94A3B8;">
+                💡 Giá có thể thay đổi theo lịch trình và thời điểm liên hệ.
+            </p>
         </div>
     </section>
 

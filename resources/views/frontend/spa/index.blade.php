@@ -9,64 +9,101 @@
 
 <x-app-layout :meta="$meta">
 
-    {{-- ══ Hero Section - Mobile First ══ --}}
-    <section class="relative overflow-hidden" style="background:linear-gradient(160deg,#EAF4FF 0%,#F8FAFC 50%,#EFF6FF 100%); min-height:50vh;">
+    {{-- ══ Hero Section - Fullscreen Liquid Glass ══ --}}
+    <section class="hero-fullscreen relative min-h-screen w-full overflow-hidden flex flex-col">
 
-        {{-- Decorative blobs --}}
-        <div class="absolute top-0 right-0 w-64 h-64 rounded-full opacity-20 pointer-events-none"
-             style="background:radial-gradient(circle,#60A5FA,transparent); transform:translate(30%,-30%);"></div>
-        <div class="absolute bottom-0 left-0 w-48 h-48 rounded-full opacity-15 pointer-events-none"
-             style="background:radial-gradient(circle,#FDBA12,transparent); transform:translate(-30%,30%);"></div>
+        {{-- Background Image --}}
+        <img src="{{ asset('assets/images/background_autospa.png') }}"
+             alt="Tiến Quốc Auto Spa background"
+             class="hero-bg-cover"
+             fetchpriority="high"
+             loading="eager">
 
-        <div class="section-container relative z-10 py-12 sm:py-16 md:py-20">
-            <div class="max-w-2xl mx-auto text-center">
+        {{-- Overlay --}}
+        <div class="hero-overlay-spa"></div>
 
-                {{-- Brand badge --}}
-                <span class="section-badge mb-4">
-                    ✨ Tiến Quốc Auto Spa
-                </span>
+        {{-- Hero Content — top-aligned --}}
+        <div class="relative z-10 flex-1 flex flex-col justify-start">
+            <div class="section-container w-full pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-20 md:pb-24">
+                <div class="max-w-3xl mx-auto text-center">
 
-                {{-- Title --}}
-                <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-4 mt-3" style="color:#0F172A; line-height:1.2;">
-                    {{ __('messages.spa.title') }}
-                </h1>
+                    {{-- Badge --}}
+                    <div class="hero-animate-1 inline-block mb-5">
+                        <span class="hero-badge-glass">
+                            <span class="w-1.5 h-1.5 rounded-full bg-white/80 animate-pulse"></span>
+                            TIẾN QUỐC AUTO SPA
+                        </span>
+                    </div>
 
-                {{-- Subtitle --}}
-                <p class="text-sm sm:text-base leading-relaxed mb-3" style="color:#64748B; max-width:28rem; margin-left:auto; margin-right:auto;">
-                    {{ __('messages.spa.subtitle') }}
-                </p>
+                    {{-- H1 --}}
+                    <h1 class="hero-animate-2 font-extrabold text-white leading-[1.05] tracking-[-0.04em] mb-5"
+                        style="font-size: clamp(32px, 7vw, 64px); text-shadow: 0 2px 24px rgba(0,0,0,0.32);">
+                        Chăm Sóc Xe Hơi<br>
+                        <span style="color: #FDBA12;">Uy Tín Tại Huế</span>
+                    </h1>
 
-                {{-- Address --}}
-                <a href="{{ $mapsUrl }}" target="_blank" rel="noopener"
-                   class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold mb-8 hover:underline"
-                   style="color:#0B5ED7;">
-                    📍 147 Phùng Quán, phường Thanh Thủy, TP Huế
-                </a>
+                    {{-- Subtitle --}}
+                    <p class="hero-animate-3 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto mb-8"
+                       style="color: rgba(255,255,255,0.88); text-shadow: 0 1px 8px rgba(0,0,0,0.28);">
+                        Rửa xe chi tiết, vệ sinh nội thất, khoang máy, phủ gầm, dán phim cách nhiệt, bọc da ghế, camera 360 và cứu hộ lốp - ắc quy 24/24.
+                    </p>
 
-                {{-- Hero CTA Buttons --}}
-                <div class="flex flex-wrap justify-center gap-3 mt-2">
-                    <a href="tel:+{{ $phoneRaw }}"
-                       class="flex items-center gap-2 px-5 py-3 rounded-2xl font-bold text-white shadow-lg transition hover:scale-105 active:scale-95"
-                       style="background:linear-gradient(135deg,#22C55E,#34D978); min-height:48px;">
-                        <img class="w-5 h-5 object-contain flex-shrink-0" src="{{ asset('assets/icons/icon_call.png') }}" alt="Call"> <span>Gọi ngay</span>
-                    </a>
-                    <a href="https://zalo.me/{{ $zalo }}" target="_blank" rel="noopener"
-                       class="flex items-center gap-2 px-5 py-3 rounded-2xl font-bold text-white shadow-lg transition hover:scale-105 active:scale-95"
-                       style="background:linear-gradient(135deg,#0068FF,#1A7FFF); min-height:48px;">
-                        <img class="w-5 h-5 object-contain flex-shrink-0 rounded bg-white p-0.5" src="{{ asset('assets/icons/iconzalo.png') }}" alt="Zalo"> <span>Nhắn Zalo</span>
-                    </a>
-                    <a href="{{ $messenger }}" target="_blank" rel="noopener"
-                       class="flex items-center gap-2 px-5 py-3 rounded-2xl font-bold text-white shadow-lg transition hover:scale-105 active:scale-95"
-                       style="background:linear-gradient(135deg,#0084FF,#A44CC4); min-height:48px;">
-                        <img class="w-5 h-5 object-contain flex-shrink-0 rounded bg-white p-0.5" src="{{ asset('assets/icons/icon_messenger.png') }}" alt="Messenger"> <span>Messenger</span>
-                    </a>
+                    {{-- CTA Buttons --}}
+                    <div class="hero-animate-4 flex flex-wrap justify-center items-center gap-3 mb-6">
+
+                        {{-- Gọi tư vấn --}}
+                        <a href="tel:{{ str_replace(['+', ' '], '', $phone) }}"
+                           class="btn-call !px-6 !py-3.5 !rounded-2xl !text-sm hover:scale-105 active:scale-95 transition-transform"
+                           style="min-height:52px;">
+                            <img class="w-5 h-5 object-contain flex-shrink-0" src="{{ asset('assets/icons/icon_call.png') }}" alt="Call">
+                            <span>Gọi tư vấn</span>
+                        </a>
+
+                        {{-- Nhắn Zalo --}}
+                        <a href="https://zalo.me/{{ $zalo }}" target="_blank" rel="noopener"
+                           class="btn-zalo !px-6 !py-3.5 !rounded-2xl !text-sm hover:scale-105 active:scale-95 transition-transform"
+                           style="min-height:52px;">
+                            <img class="w-5 h-5 object-contain flex-shrink-0 rounded bg-white p-0.5" src="{{ asset('assets/icons/iconzalo.png') }}" alt="Zalo">
+                            <span>Nhắn Zalo</span>
+                        </a>
+
+                        {{-- Xem dịch vụ --}}
+                        <a href="#spa-services"
+                           class="btn-hero-glass !px-6 !py-3.5 !rounded-2xl !text-sm hover:scale-105 active:scale-95 transition-transform"
+                           style="min-height:52px;">
+                            <span>📋</span>
+                            <span>Xem dịch vụ</span>
+                        </a>
+                    </div>
+
+                    {{-- Address --}}
+                    <div class="hero-animate-5">
+                        <a href="{{ $mapsUrl }}" target="_blank" rel="noopener"
+                           class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold transition hover:scale-105 active:scale-95"
+                           style="color:#FDBA12; background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.18); backdrop-filter: blur(6px);">
+                            <img class="w-4 h-4 object-contain flex-shrink-0" src="{{ asset('assets/icons/icon_map.png') }}" alt="Map">
+                            147 Phùng Quán, phường Thanh Thủy, TP Huế
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
+
+        {{-- Messenger & CTA row at bottom of hero --}}
+        <div class="relative z-20 px-4 pb-6 sm:pb-8 text-center">
+            <a href="{{ $messenger }}" target="_blank" rel="noopener"
+               class="btn-messenger !px-6 !py-3 !rounded-2xl !text-sm inline-flex hover:scale-105 active:scale-95 transition-transform">
+                <img class="w-5 h-5 object-contain flex-shrink-0 rounded bg-white p-0.5" src="{{ asset('assets/icons/icon_messenger.png') }}" alt="Messenger">
+                <span>Chat Messenger</span>
+            </a>
+        </div>
+
     </section>
 
-    {{-- ══ Services Section - Mobile First ══ --}}
-    <section class="py-10 sm:py-14 md:py-16 bg-white">
+
+
+    {{-- ══ Services Section ══ --}}
+    <section id="spa-services" class="py-10 sm:py-14 md:py-16 bg-white">
         <div class="section-container">
 
             @foreach($services as $category => $catServices)
